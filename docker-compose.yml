@@ -8,8 +8,6 @@ services:
       POSTGRES_USER: ${DATABASE_USERNAME}
     ports:
       - "${DATABASE_PORT}:5432"
-    volumes:
-      - postgres-db:/var/lib/postgresql/data
 
 volumes:
   postgres-db:
