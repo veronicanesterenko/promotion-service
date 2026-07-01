@@ -5,7 +5,5 @@ CREATE TABLE IF NOT EXISTS promotion_requests (
     cv_uuid UUID NOT NULL,
     position_id BIGINT NOT NULL,
     budget DECIMAL(10, 2) NOT NULL,
-    status VARCHAR(50) NOT NULL,
-    external_accounting_id BIGINT,
-    external_security_id BIGINT
+    status VARCHAR(50) NOT NULL
 );
