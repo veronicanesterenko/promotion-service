@@ -28,10 +28,11 @@ public class PromotionController {
 
     @PostMapping
     @Operation(summary = "Create Promotion Request")
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "201", description = "Request created successfully"),
-            @ApiResponse(responseCode = "400", description = "Invalid input data")
-    })
+    @ApiResponses(
+            value = {
+                @ApiResponse(responseCode = "201", description = "Request created successfully"),
+                @ApiResponse(responseCode = "400", description = "Invalid input data")
+            })
     public ResponseEntity<PromotionResponseDto> createPromotionRequest(
             @RequestBody @Valid PromotionRequestDto promotionRequestDto) {
         log.info("Input data for creating promotion request: {}", promotionRequestDto);
@@ -42,10 +43,11 @@ public class PromotionController {
 
     @GetMapping("/{requestId}")
     @Operation(summary = "Get promotion request", description = "Get by Id")
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Promotion request found"),
-            @ApiResponse(responseCode = "404", description = "Promotion request not found")
-    })
+    @ApiResponses(
+            value = {
+                @ApiResponse(responseCode = "200", description = "Promotion request found"),
+                @ApiResponse(responseCode = "404", description = "Promotion request not found")
+            })
     public ResponseEntity<PromotionResponseDto> getPromotion(@PathVariable Long requestId) {
         log.info(" Promotion requestId: {}", requestId);
         var promotion = promotionService.get(requestId);
@@ -56,18 +58,18 @@ public class PromotionController {
 
     @PatchMapping("/{requestId}")
     @Operation(summary = "Update status of promotion request", description = "Update status by id")
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Status updated successfully"),
-            @ApiResponse(responseCode = "400", description = "Invalid status"),
-            @ApiResponse(responseCode = "404", description = "Promotion request not found")
-    })
+    @ApiResponses(
+            value = {
+                @ApiResponse(responseCode = "200", description = "Status updated successfully"),
+                @ApiResponse(responseCode = "400", description = "Invalid status"),
+                @ApiResponse(responseCode = "404", description = "Promotion request not found")
+            })
     public ResponseEntity<PromotionResponseDto> updatePromotionStatus(
-            @PathVariable Long requestId, StatusUpdateRequestDto statusUpdateRequestDto) {
+            @PathVariable Long requestId, @RequestBody @Valid StatusUpdateRequestDto statusUpdateRequestDto) {
         log.info("New status will be assigned for promotion request with id {}", requestId);
         var promotion = promotionService.updateStatus(requestId, statusUpdateRequestDto);
         log.info("New promotion status is {}", promotion.status());
 
         return ResponseEntity.status(HttpStatus.OK).body(promotion);
     }
-
 }

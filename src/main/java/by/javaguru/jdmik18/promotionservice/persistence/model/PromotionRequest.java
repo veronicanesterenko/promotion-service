@@ -39,5 +39,4 @@ public class PromotionRequest {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 50)
     private PromotionStatus status;
-
 }

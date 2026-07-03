@@ -6,7 +6,4 @@ import lombok.Builder;
 
 @Builder
 public record StatusUpdateRequestDto(
-        @NotNull(message = "Status is required")
-        PromotionStatus status
-) {
-}
+        @NotNull(message = "Status is required") PromotionStatus status) {}

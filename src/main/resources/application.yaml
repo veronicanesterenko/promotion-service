@@ -1,10 +1,6 @@
 server:
   port: 8081
 spring:
-  servlet:
-    multipart:
-      file-size-threshold: 2048
-      max-file-size: 5MB
   datasource:
     url: ${DATABASE_URL}
     username: ${DATABASE_USERNAME}
@@ -26,5 +22,3 @@ logging:
     #    ADD HIBERNATE LOGGING
     org.hibernate.SQL: debug
 
-image:
-  storage-dir: ${IMAGES_STORAGE_FOLDER}
