@@ -9,7 +9,7 @@ import by.javaguru.jdmik19.promotionservice.usecasses.PromotionService;
 import by.javaguru.jdmik19.promotionservice.usecasses.dto.PromotionRequestDto;
 import by.javaguru.jdmik19.promotionservice.usecasses.dto.PromotionResponseDto;
 import by.javaguru.jdmik19.promotionservice.usecasses.dto.StatusUpdateRequestDto;
-import by.javaguru.jdmik19.promotionservice.usecasses.mapper.PromotionMapper;
+import by.javaguru.jdmik19.promotionservice.usecasses.mapper.PromotionRequestMapper;
 import by.javaguru.jdmik19.promotionservice.usecasses.mapper.PromotionRequestDtoMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,7 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class PromotionServiceImpl implements PromotionService {
     private final PromotionRepository promotionRepository;
-    private final PromotionMapper promotionMapper;
+    private final PromotionRequestMapper promotionRequestMapper;
     private final PromotionRequestDtoMapper promotionRequestDtoMapper;
     private final AccountingService accountingService;
     private final SecurityService securityService;
@@ -33,7 +33,7 @@ public class PromotionServiceImpl implements PromotionService {
 
         return promotionRepository
                 .findById(id)
-                .map(promotionMapper::mapToDto)
+                .map(promotionRequestMapper::mapToDto)
                 .orElseThrow(() -> new PromotionRequestNotFoundException("Promotion request not found"));
     }
 
@@ -49,7 +49,7 @@ public class PromotionServiceImpl implements PromotionService {
         var updatedPromotion = promotionRepository.save(promotionRequest);
         log.info("Status of promotion with id {} was changed", requestId);
 
-        return promotionMapper.mapToDto(updatedPromotion);
+        return promotionRequestMapper.mapToDto(updatedPromotion);
     }
 
     @Override
@@ -59,26 +59,26 @@ public class PromotionServiceImpl implements PromotionService {
 
 
         var accountingResponse =
-                accountingService.allocateBudget(promotionMapper.mapToAccountingRequestDto(createdPromotion));
+                accountingService.allocateBudget(promotionRequestMapper.mapToAccountingRequestDto(createdPromotion));
         log.info("Allocating budget status is: {}", accountingResponse.allocated());
 
         if (!accountingResponse.allocated()) {
             createdPromotion.setStatus(PromotionStatus.BUDGET_FAILED);
             promotionRepository.save(createdPromotion);
-            return promotionMapper.mapToDto(createdPromotion);
+            return promotionRequestMapper.mapToDto(createdPromotion);
         }
 
-        var securityResponse = securityService.checkSecurity(promotionMapper.mapToSecurityRequestDto(createdPromotion));
+        var securityResponse = securityService.checkSecurity(promotionRequestMapper.mapToSecurityRequestDto(createdPromotion));
         log.info("Checking security status is: {}", securityResponse.passed());
 
         if (!securityResponse.passed()) {
             createdPromotion.setStatus(PromotionStatus.SECURITY_FAILED);
             promotionRepository.save(createdPromotion);
-            return promotionMapper.mapToDto(createdPromotion);
+            return promotionRequestMapper.mapToDto(createdPromotion);
         }
 
         createdPromotion.setStatus(PromotionStatus.SECURITY_PASSED);
         promotionRepository.save(createdPromotion);
-        return promotionMapper.mapToDto(createdPromotion);
+        return promotionRequestMapper.mapToDto(createdPromotion);
     }
 }
