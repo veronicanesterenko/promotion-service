@@ -1,4 +1,4 @@
-package by.javaguru.jdmik18.promotionservice;
+package by.javaguru.jdmik19.promotionservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -6,8 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class PromotionServiceApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(PromotionServiceApplication.class, args);
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(PromotionServiceApplication.class, args);
+    }
 }
