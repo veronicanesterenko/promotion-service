@@ -15,6 +15,12 @@ spring:
     deserialization:
       fail-on-unknown-properties: true
 
+remote:
+  accounting-service:
+    base-url: ${ACCOUNTING_SERVICE_NAME:http://localhost:8082}
+  security-service:
+    base-url: ${SECURITY_SERVICE_NAME:http://localhost:8083}
+
 logging:
   level:
     root: info
