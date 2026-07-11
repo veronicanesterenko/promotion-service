@@ -31,6 +31,28 @@ public class GlobalExceptionHandler {
         return createResponseEntity(response);
     }
 
+    @ExceptionHandler({SecurityCheckException.class})
+    public ResponseEntity<ErrorResponse> handleSecurityFailed(SecurityCheckException exception) {
+        log.warn(exception.getMessage(), exception);
+
+        var response = new ErrorResponse(
+                HttpStatus.BAD_REQUEST.value(),
+                exception.getMessage(),
+                ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
+        return createResponseEntity(response);
+    }
+
+    @ExceptionHandler({AllocatingBudgetException.class})
+    public ResponseEntity<ErrorResponse> handleUnacceptableBudget(AllocatingBudgetException exception) {
+        log.warn(exception.getMessage(), exception);
+
+        var response = new ErrorResponse(
+                HttpStatus.BAD_REQUEST.value(),
+                exception.getMessage(),
+                ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
+        return createResponseEntity(response);
+    }
+
     @ExceptionHandler(PromotionRequestNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleNotFound(PromotionRequestNotFoundException exception) {
         log.warn(exception.getMessage(), exception);

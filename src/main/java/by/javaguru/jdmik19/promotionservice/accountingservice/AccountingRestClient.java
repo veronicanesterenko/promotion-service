@@ -19,8 +19,6 @@ public class AccountingRestClient implements AccountingClient {
 
     private final RestTemplate restTemplate;
 
-    public static final String ACCOUNTING_SERVICE_URL = "/api/v1/accounting/allocation";
-
     @Value(value = "${remote.accounting-service.base-url}")
     private String accountingServiceBaseUrl;
 
@@ -29,7 +27,7 @@ public class AccountingRestClient implements AccountingClient {
 
         try {
             var accountingResponseDtoResponseEntity = restTemplate.postForEntity(
-                    accountingServiceBaseUrl + ACCOUNTING_SERVICE_URL,
+                    accountingServiceBaseUrl + "/api/v1/accounting/allocation",
                     requestDto,
                     AccountingResponseDto.class);
             return accountingResponseDtoResponseEntity.getBody();
