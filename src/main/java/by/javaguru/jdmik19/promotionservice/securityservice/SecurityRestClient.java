@@ -20,6 +20,8 @@ public class SecurityRestClient implements SecurityClient {
 
     private final RestTemplate restTemplate;
 
+    public static final String SECURITY_SERVICE_URL = "/api/v1/security/check";
+
     @Value("${remote.security-service.base-url}")
     private String securityServiceBaseUrl;
 
@@ -27,7 +29,7 @@ public class SecurityRestClient implements SecurityClient {
     public SecurityResponseDto check(SecurityRequestDto securityRequestDto) {
         try {
             var securityResponseDtoResponseEntity = restTemplate.postForEntity(
-                    securityServiceBaseUrl + "/api/v1/security/check", securityRequestDto, SecurityResponseDto.class);
+                    securityServiceBaseUrl + SECURITY_SERVICE_URL, securityRequestDto, SecurityResponseDto.class);
             return securityResponseDtoResponseEntity.getBody();
         } catch (RestClientException e) {
             throw new SecurityCheckException("Security check failed", e);
